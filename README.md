@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenTrim — LLM API Cost & Token Optimizer (by Meterline)
 
-## Getting Started
+TokenTrim is a free, no-login LLM API cost audit and optimization web application built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Recharts**, and **Zod**.
 
-First, run the development server:
+## Key Features
+- **Plain-English AI Workload Intake (`/api/parse-workload`):** Converts natural-language workload descriptions into structured `WorkloadLine[]` objects validated with Zod, protected by per-IP rate limiting and a `$5/day` spend cap, with clean fallback to manual editing.
+- **Deterministic Cost & Savings Engine (`src/lib/cost-engine.ts`):** Calculates baseline monthly spend across **18 models** from **6 providers** (`openai`, `anthropic`, `google`, `mistral`, `deepseek`, `groq`) and runs a 5-step savings waterfall:
+  1. Capability-filtered model right-sizing (`must_stay_frontier`, `good_enough`, `cheapest_that_works`)
+  2. Traffic routing (for frontier workloads where applicable)
+  3. Prompt caching savings on the **recommended** model (avoiding double-counting)
+  4. Batch API savings (50% on batchable share when supported by the target model)
+  5. Meterline 20% committed capacity discount on remaining optimized spend
+- **Shareable Public Reports (`/r/[id]` & Dynamic OG Card):** Stores private lead fields separately from anonymized report views and renders a dynamic Open Graph savings image (`opengraph-image.tsx`).
+
+## Local Setup & Verification
+
+First, install dependencies and run unit tests:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+npm install
+npm test
+npm run build
